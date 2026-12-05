@@ -81,7 +81,7 @@
 
         .claim {
             max-width: 14ch;
-            margin: 34px 0 18px;
+            margin: 30px 0 18px;
             font: 600 clamp(2.4rem, 7vw, 4.4rem)/1.04 "Bahnschrift", "DIN Alternate", "Segoe UI", system-ui, sans-serif;
             text-wrap: balance;
         }
@@ -513,6 +513,41 @@
         }
     </style>
 
+    <style>
+        @media screen and (prefers-reduced-motion: no-preference) {
+            html::before,
+            html::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+            }
+
+            html::after {
+                z-index: 2147483000;
+                background: #000;
+                animation: daemmern 1s ease-in-out 1.5s forwards;
+            }
+
+            html::before {
+                z-index: 2147483001;
+                background: url("images/studio-zug.png") center / min(360px, 66vw) auto no-repeat;
+                animation: zeichen 2.5s ease-in-out both;
+            }
+        }
+
+        @keyframes daemmern {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        @keyframes zeichen {
+            0% { opacity: 0; }
+            20%, 60% { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+    </style>
+
+    <link rel="preload" as="image" href="images/studio-zug.png">
     <link rel="stylesheet" href="styles.css">
     <script>
         (function () {
@@ -556,7 +591,6 @@
 
 <header>
     <img class="logo" src="images/KROX-white.ico" alt="KROX">
-    <p class="subtitle">KROX Game Engine</p>
     <h1 class="claim" lang="en">Worlds you can take apart.</h1>
 
     <p data-i18n="intro">
@@ -1094,7 +1128,9 @@
     applyLanguage(detectLanguage(), false);
     loadGoatCounter();
 
-    requestAnimationFrame(() => {
+    const veil = document.getAnimations().find(a => a.animationName === "daemmern");
+
+    Promise.resolve(veil?.finished).catch(() => {}).then(() => requestAnimationFrame(() => {
         requestAnimationFrame(() => {
             document.body.classList.add("intro-start");
 
@@ -1103,7 +1139,7 @@
                 startImageAnimations();
             }, 1800);
         });
-    });
+    }));
 </script>
 
 </body>
