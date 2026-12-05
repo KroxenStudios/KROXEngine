@@ -547,9 +547,22 @@
             visibility: hidden !important;
         }
 
+        html.vorhang,
+        html.vorhang body,
         html.tagt,
         html.tagt body {
-            transition: background-color 1s ease-in-out !important;
+            transition: none !important;
+        }
+
+        html.vorhang::after,
+        html.tagt::after {
+            background: transparent !important;
+        }
+
+        html.tagt body::before,
+        html.tagt body::after,
+        html.tagt body > * {
+            filter: opacity(var(--tag, 0));
         }
 
         @keyframes daemmern {
@@ -567,16 +580,41 @@
         if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
             const wurzel = document.documentElement;
             const leiste = Object.assign(document.createElement("meta"), { name: "theme-color", content: "#000000" });
-            const auf = () => {
-                if (wurzel.classList.replace("vorhang", "tagt")) leiste.remove();
+            let laeuft = true;
+
+            const farbe = el => (getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || [0, 0, 0, 0]).map(Number);
+            const schluss = () => {
+                if (!laeuft) return;
+                laeuft = false;
+                wurzel.classList.remove("vorhang", "tagt");
+                wurzel.style.removeProperty("--tag");
+                for (const el of [wurzel, document.body]) el?.style.removeProperty("background-color");
+                leiste.remove();
             };
-            const fertig = () => wurzel.classList.remove("tagt");
+
+            const aufhellen = () => {
+                wurzel.classList.replace("vorhang", "tagt");
+                const unten = farbe(wurzel);
+                const oben = farbe(document.body);
+                const ziel = (oben[3] ?? 1) > 0 ? oben : unten;
+
+                (function bild() {
+                    if (!laeuft) return;
+                    const hell = 1 - Number(getComputedStyle(wurzel, "::after").opacity);
+                    const ton = `rgb(${ziel.slice(0, 3).map(k => Math.round(k * hell)).join(", ")})`;
+                    wurzel.style.setProperty("--tag", hell);
+                    for (const el of [wurzel, document.body]) el.style.setProperty("background-color", ton, "important");
+                    leiste.content = ton;
+                    if (hell < 1) requestAnimationFrame(bild);
+                    else schluss();
+                })();
+            };
 
             wurzel.classList.add("vorhang");
             document.head.append(leiste);
-            wurzel.addEventListener("animationstart", e => e.animationName === "daemmern" && auf());
-            wurzel.addEventListener("animationend", e => e.animationName === "daemmern" && fertig());
-            setTimeout(() => { auf(); fertig(); }, 4000);
+            wurzel.addEventListener("animationstart", e => e.animationName === "daemmern" && aufhellen());
+            wurzel.addEventListener("animationend", e => e.animationName === "daemmern" && schluss());
+            setTimeout(schluss, 4000);
         }
     </script>
 
