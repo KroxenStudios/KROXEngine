@@ -554,7 +554,6 @@
             transition: none !important;
         }
 
-        html[data-theme="canvas"].vorhang,
         html[data-theme="canvas"].tagt {
             background-image:
                 radial-gradient(ellipse 120% 80% at 25% 0%,
@@ -565,7 +564,10 @@
                     rgb(70 55 30 / calc(var(--tag, 0) * 0.22)) 100%) !important;
         }
 
-        html.vorhang::after,
+        html.vorhang {
+            background-image: none !important;
+        }
+
         html.tagt::after {
             background: transparent !important;
         }
@@ -614,7 +616,7 @@
                     const hell = 1 - Number(getComputedStyle(wurzel, "::after").opacity);
                     const ton = `rgb(${ziel.slice(0, 3).map(k => Math.round(k * hell)).join(", ")})`;
                     wurzel.style.setProperty("--tag", hell);
-                    for (const el of [wurzel, document.body]) el.style.setProperty("background-color", ton, "important");
+                    for (const el of (oben[3] ?? 1) > 0 ? [wurzel, document.body] : [wurzel]) el.style.setProperty("background-color", ton, "important");
                     leiste.content = ton;
                     if (hell < 1) requestAnimationFrame(bild);
                     else schluss();
