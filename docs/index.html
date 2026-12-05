@@ -536,6 +536,22 @@
             }
         }
 
+        html.vorhang,
+        html.vorhang body {
+            background-color: #000 !important;
+        }
+
+        html.vorhang body::before,
+        html.vorhang body::after,
+        html.vorhang body > * {
+            visibility: hidden !important;
+        }
+
+        html.tagt,
+        html.tagt body {
+            transition: background-color 1s ease-in-out !important;
+        }
+
         @keyframes daemmern {
             to { opacity: 0; visibility: hidden; }
         }
@@ -546,6 +562,23 @@
             100% { opacity: 0; visibility: hidden; }
         }
     </style>
+
+    <script>
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            const wurzel = document.documentElement;
+            const leiste = Object.assign(document.createElement("meta"), { name: "theme-color", content: "#000000" });
+            const auf = () => {
+                if (wurzel.classList.replace("vorhang", "tagt")) leiste.remove();
+            };
+            const fertig = () => wurzel.classList.remove("tagt");
+
+            wurzel.classList.add("vorhang");
+            document.head.append(leiste);
+            wurzel.addEventListener("animationstart", e => e.animationName === "daemmern" && auf());
+            wurzel.addEventListener("animationend", e => e.animationName === "daemmern" && fertig());
+            setTimeout(() => { auf(); fertig(); }, 4000);
+        }
+    </script>
 
     <link rel="preload" as="image" href="images/studio-zug.png">
     <link rel="stylesheet" href="styles.css">
