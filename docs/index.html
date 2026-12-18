@@ -165,6 +165,45 @@
             opacity: 1;
         }
 
+        .werk {
+            margin: 0 0 56px;
+        }
+
+        .werk h2 {
+            margin: 0 0 10px;
+            font: 600 clamp(1.6rem, 3.6vw, 2.4rem)/1.12 "Bahnschrift", "DIN Alternate", "Segoe UI", system-ui, sans-serif;
+            text-wrap: balance;
+        }
+
+        .werk p {
+            max-width: 62ch;
+            margin: 0;
+        }
+
+        .werk dl {
+            margin: 22px 0 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .werk dl div {
+            display: grid;
+            grid-template-columns: minmax(9rem, 13rem) 1fr;
+            gap: 4px 24px;
+            padding: 11px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .werk dd {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        @media (max-width: 560px) {
+            .werk dl div {
+                grid-template-columns: 1fr;
+            }
+        }
+
         figcaption {
             margin-top: 12px;
             color: var(--muted-dark);
@@ -682,29 +721,52 @@
     </p>
 
     <a class="github-link"
-       href="https://github.com/KroxenStudios/KROX"
+       href="https://github.com/KroxenStudios/KROXEngine"
        target="_blank"
        rel="noopener noreferrer"><span data-i18n="github">GitHub Repository (only web-page)</span> <span aria-hidden="true">→</span></a>
 </header>
 
 <main>
+    <section class="werk">
+        <h2 data-i18n="klick.title">Click it. See what’s behind it.</h2>
+        <p data-i18n="klick.text">A fir, the water, the edge of a road: the click inspector shows what that thing depends on, which code is behind it and what it costs. No digging through files first.</p>
+    </section>
+
     <figure class="slide-in">
-        <div class="frame"><img src="images/01-dark.png" data-variant="01" alt="Golden Hour" data-i18n-alt="img1" loading="lazy"></div>
+        <div class="frame"><img src="images/01-dark.png" data-variant="01" alt="A road at the forest edge with a GAZ-21, rendered in KROX" data-i18n-alt="img1" loading="lazy"></div>
         <figcaption></figcaption>
     </figure>
 
+    <section class="werk">
+        <h2 data-i18n="welt.title">Start with a coordinate.</h2>
+        <p data-i18n="welt.text">Latitude and longitude are enough. KROX loads the real terrain heights plus lakes and rivers from OpenStreetMap, then rebuilds the ground from satellite data. Sentinel-2 and ESA WorldCover tell it where forest, field, meadow or bare soil belongs.</p>
+    </section>
+
     <figure class="slide-in">
-        <div class="frame"><img src="images/02-dark.png" data-variant="02" alt="Blue Hour" data-i18n-alt="img2" loading="lazy"></div>
+        <div class="frame"><img src="images/02-dark.png" data-variant="02" alt="A brick room with kitchen, table and sofa in KROX" data-i18n-alt="img2" loading="lazy"></div>
         <figcaption></figcaption>
     </figure>
 
+    <section class="werk">
+        <h2 data-i18n="tools.title">The tools sit inside the world.</h2>
+        <dl>
+            <div><dt data-i18n="ground.name">Terrain</dt><dd data-i18n="ground.tut">Shape it, let water erode it, cut caves into it.</dd></div>
+            <div><dt data-i18n="road.name">Roads and paths</dt><dd data-i18n="road.tut">Draw the line. The profile presses ditches and slopes into the ground.</dd></div>
+            <div><dt data-i18n="wall.name">Walls and blocks</dt><dd data-i18n="wall.tut">Drag rectangles, get rooms and houses.</dd></div>
+            <div><dt data-i18n="object.name">Objects</dt><dd data-i18n="object.tut">Grab them with the gizmo, right where they stand.</dd></div>
+            <div><dt data-i18n="green.name">Forest and grass</dt><dd data-i18n="green.tut">Decide what grows where, and how thick.</dd></div>
+            <div><dt data-i18n="ragdoll.name">Ragdoll</dt><dd data-i18n="ragdoll.tut">Set up bodies and joints of a character.</dd></div>
+            <div><dt data-i18n="logic.name">Logic blocks</dt><dd data-i18n="logic.tut">Snap game logic together, with the same C++ underneath.</dd></div>
+        </dl>
+    </section>
+
     <figure class="slide-in">
-        <div class="frame"><img src="images/03-dark.png" data-variant="03" alt="" loading="lazy"></div>
+        <div class="frame"><img src="images/03-dark.png" data-variant="03" alt="The KROX sky with clouds" data-i18n-alt="img3" loading="lazy"></div>
         <figcaption></figcaption>
     </figure>
 
     <footer>
-        <p data-i18n="footer.pictures">Pictures: 25.10–18.11.2026</p>
+        <p data-i18n="footer.pictures">Pictures: 25.10–07.12.2026</p>
         <p data-i18n="footer.copyright">Copyright © 2026 KroxenStudios</p>
         <p>
             <a href="#privacy" data-i18n="privacy.link">Privacy settings</a>
@@ -798,18 +860,38 @@
 
     const translations = {
         en: {
+            "img3": "The KROX sky with clouds",
+            "klick.title": "Click it. See what’s behind it.",
+            "klick.text": "A fir, the water, the edge of a road: the click inspector shows what that thing depends on, which code is behind it and what it costs. No digging through files first.",
+            "welt.title": "Start with a coordinate.",
+            "welt.text": "Latitude and longitude are enough. KROX loads the real terrain heights plus lakes and rivers from OpenStreetMap, then rebuilds the ground from satellite data. Sentinel-2 and ESA WorldCover tell it where forest, field, meadow or bare soil belongs.",
+            "tools.title": "The tools sit inside the world.",
+            "ground.name": "Terrain",
+            "ground.tut": "Shape it, let water erode it, cut caves into it.",
+            "road.name": "Roads and paths",
+            "road.tut": "Draw the line. The profile presses ditches and slopes into the ground.",
+            "wall.name": "Walls and blocks",
+            "wall.tut": "Drag rectangles, get rooms and houses.",
+            "object.name": "Objects",
+            "object.tut": "Grab them with the gizmo, right where they stand.",
+            "green.name": "Forest and grass",
+            "green.tut": "Decide what grows where, and how thick.",
+            "ragdoll.name": "Ragdoll",
+            "ragdoll.tut": "Set up bodies and joints of a character.",
+            "logic.name": "Logic blocks",
+            "logic.tut": "Snap game logic together, with the same C++ underneath.",
             "title": "KROX - Game Engine",
             "intro": "KROX is focused on keeping large environments running smoothly, while providing a good workflow for developers.",
             "github": "GitHub Repository",
-            "img1": "nice",
-            "img2": "nice",
+            "img1": "A road at the forest edge with a GAZ-21, rendered in KROX",
+            "img2": "A brick room with kitchen, table and sofa in KROX",
             "img4": "nice",
             "img5": "nice",
             "notice.text": "This site uses GoatCounter for visitor statistics.",
             "notice.ok": "Okay",
             "privacy.link": "Privacy settings",
             "contact.link": "Contact",
-            "footer.pictures": "Pictures: 25.10–18.11.2026",
+            "footer.pictures": "Pictures: 25.10–07.12.2026",
             "footer.copyright": "Copyright © 2026 KroxenStudios",
             "back": "← Back to home",
             "privacy.title": "Privacy settings",
@@ -829,18 +911,38 @@
             "About": "About"
         },
         de: {
+            "img3": "Der KROX-Himmel mit Wolken",
+            "klick.title": "Anklicken und sehen, was dahintersteckt.",
+            "klick.text": "Eine Tanne, das Wasser, ein Strassenrand: der Klick-Inspektor zeigt, wovon das Ding abhängt, welcher Code dahintersteckt und was es kostet. Ohne vorher Dateien zu durchsuchen.",
+            "welt.title": "Eine Koordinate reicht zum Anfangen.",
+            "welt.text": "Breite und Länge eingeben: KROX lädt die echten Geländehöhen sowie Seen und Flüsse aus OpenStreetMap und baut den Boden aus Satellitendaten nach. Sentinel-2 und ESA WorldCover geben vor, wo Wald, Feld, Wiese oder blanke Erde hingehört.",
+            "tools.title": "Die Werkzeuge sitzen direkt in der Welt.",
+            "ground.name": "Gelände",
+            "ground.tut": "Formen, vom Wasser auswaschen lassen, Höhlen hineinschneiden.",
+            "road.name": "Strassen und Wege",
+            "road.tut": "Linie ziehen. Das Profil drückt Gräben und Böschungen ins Gelände.",
+            "wall.name": "Wände und Blöcke",
+            "wall.tut": "Rechtecke ziehen, Räume und Häuser bekommen.",
+            "object.name": "Objekte",
+            "object.tut": "Mit dem Gizmo anfassen, genau dort wo sie stehen.",
+            "green.name": "Wald und Gras",
+            "green.tut": "Festlegen, was wo wächst und wie dicht.",
+            "ragdoll.name": "Ragdoll",
+            "ragdoll.tut": "Körper und Gelenke einer Figur einrichten.",
+            "logic.name": "Logik-Blöcke",
+            "logic.tut": "Spiellogik zusammenstecken, darunter läuft dasselbe C++.",
             "title": "KROX Game Engine",
-            "intro": "KROX is focused on keeping large environments running smoothly, while providing a good workflow for developers.",
+            "intro": "KROX soll grosse Umgebungen flüssig halten und dabei einen guten Arbeitsablauf für Entwickler bieten.",
             "github": "GitHub-Repository",
-            "img1": "bild",
-            "img2": "bild",
+            "img1": "Strasse am Waldrand mit einem GAZ-21, gerendert in KROX",
+            "img2": "Backsteinzimmer mit Küche, Tisch und Sofa in KROX",
             "img4": "bild",
             "img5": "bild",
             "notice.text": "Diese Seite nutzt GoatCounter, um Besucherzahlen auszuwerten.",
             "notice.ok": "Verstanden",
             "privacy.link": "Datenschutz-Einstellungen",
             "contact.link": "Kontakt",
-            "footer.pictures": "Bilder: 25.10–18.11.2026",
+            "footer.pictures": "Bilder: 25.10–07.12.2026",
             "footer.copyright": "© 2026 KroxenStudios",
             "back": "← Zurück zur Startseite",
             "privacy.title": "Datenschutz-Einstellungen",
@@ -860,17 +962,37 @@
             "About": "Über"
         },
         fr: {
-            "intro": "KROX is focused on keeping large environments running smoothly, while providing a good workflow for developers.",
+            "img3": "Le ciel de KROX avec des nuages",
+            "klick.title": "Un clic, et on voit ce qu’il y a derrière.",
+            "klick.text": "Un sapin, l’eau, le bord d’une route : l’inspecteur au clic montre de quoi l’élément dépend, quel code se cache derrière et ce qu’il coûte. Sans fouiller d’abord dans les fichiers.",
+            "welt.title": "Une coordonnée suffit pour commencer.",
+            "welt.text": "Latitude et longitude : KROX charge le vrai relief ainsi que les lacs et rivières d’OpenStreetMap, puis reconstruit le sol à partir de données satellite. Sentinel-2 et ESA WorldCover indiquent où vont la forêt, les champs, les prés ou la terre nue.",
+            "tools.title": "Les outils sont dans le monde même.",
+            "ground.name": "Terrain",
+            "ground.tut": "Le modeler, le laisser éroder par l’eau, y creuser des grottes.",
+            "road.name": "Routes et chemins",
+            "road.tut": "On trace la ligne. Le profil imprime fossés et talus dans le sol.",
+            "wall.name": "Murs et blocs",
+            "wall.tut": "Tirer des rectangles, obtenir pièces et maisons.",
+            "object.name": "Objets",
+            "object.tut": "Les saisir avec le gizmo, là où ils se trouvent.",
+            "green.name": "Forêt et herbe",
+            "green.tut": "Choisir ce qui pousse, où et avec quelle densité.",
+            "ragdoll.name": "Ragdoll",
+            "ragdoll.tut": "Régler le corps et les articulations d’un personnage.",
+            "logic.name": "Blocs logiques",
+            "logic.tut": "Assembler la logique du jeu, avec le même C++ en dessous.",
+            "intro": "KROX vise à garder de grands environnements fluides tout en offrant aux développeurs un travail agréable.",
             "github": "Dépôt GitHub",
-            "img1": ".",
-            "img2": ".",
+            "img1": "Une route en lisière de forêt avec une GAZ-21, rendue dans KROX",
+            "img2": "Une pièce en briques avec cuisine, table et canapé dans KROX",
             "img4": ".",
             "img5": ".",
             "notice.text": "Ce site utilise GoatCounter pour mesurer sa fréquentation.",
             "notice.ok": "Compris",
             "privacy.link": "Paramètres de confidentialité",
             "contact.link": "Contact",
-            "footer.pictures": "Images : 25.10–18.11.2026",
+            "footer.pictures": "Images : 25.10–07.12.2026",
             "footer.copyright": "© 2026 KroxenStudios",
             "back": "← Retour à l’accueil",
             "privacy.title": "Paramètres de confidentialité",
@@ -892,17 +1014,37 @@
 
     
         pl: {
-            "intro": "KROX is focused on keeping large environments running smoothly, while providing a good workflow for developers.",
+            "img3": "Niebo KROX z chmurami",
+            "klick.title": "Kliknij i zobacz, co za tym stoi.",
+            "klick.text": "Jodła, woda, skraj drogi: inspektor kliknięcia pokazuje, od czego dana rzecz zależy, jaki kod za nią stoi i ile kosztuje. Bez przekopywania plików.",
+            "welt.title": "Na początek wystarczy współrzędna.",
+            "welt.text": "Szerokość i długość geograficzna wystarczą. KROX wczytuje prawdziwe wysokości terenu oraz jeziora i rzeki z OpenStreetMap, a potem odtwarza grunt na podstawie danych satelitarnych. Sentinel-2 i ESA WorldCover wskazują, gdzie jest las, pole, łąka albo goła ziemia.",
+            "tools.title": "Narzędzia są w samym świecie.",
+            "ground.name": "Teren",
+            "ground.tut": "Kształtuj go, niech woda go żłobi, wycinaj jaskinie.",
+            "road.name": "Drogi i ścieżki",
+            "road.tut": "Narysuj linię. Profil wciska rowy i skarpy w grunt.",
+            "wall.name": "Ściany i bloki",
+            "wall.tut": "Przeciągaj prostokąty, powstają pokoje i domy.",
+            "object.name": "Obiekty",
+            "object.tut": "Chwytaj je gizmem tam, gdzie stoją.",
+            "green.name": "Las i trawa",
+            "green.tut": "Ustal, co gdzie rośnie i jak gęsto.",
+            "ragdoll.name": "Ragdoll",
+            "ragdoll.tut": "Ustaw ciało i stawy postaci.",
+            "logic.name": "Klocki logiki",
+            "logic.tut": "Składaj logikę gry, pod spodem ten sam C++.",
+            "intro": "KROX ma płynnie obsługiwać duże otoczenia i dawać twórcom wygodny sposób pracy.",
             "github": "Repozytorium GitHub",
-            "img1": ".",
-            "img2": ".",
+            "img1": "Droga na skraju lasu z GAZ-21, wyrenderowana w KROX",
+            "img2": "Ceglany pokój z kuchnią, stołem i kanapą w KROX",
             "img4": "wodka",
             "img5": ".",
             "notice.text": "Ta strona korzysta z GoatCounter do statystyk odwiedzin.",
             "notice.ok": "Rozumiem",
             "privacy.link": "Ustawienia prywatności",
             "contact.link": "Kontakt",
-            "footer.pictures": "Obrazy: 25.10–18.11.2026",
+            "footer.pictures": "Obrazy: 25.10–07.12.2026",
             "footer.copyright": "© 2026 KroxenStudios",
             "back": "← Wróć na stronę główną",
             "privacy.title": "Ustawienia prywatności",
